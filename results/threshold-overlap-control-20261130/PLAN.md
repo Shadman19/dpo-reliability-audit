@@ -1,0 +1,8 @@
+# Exploratory overlap-exclusion control — November 30, 2026
+Written before computing this control, after the benchmark, original overlap diagnostic and threshold-subset study were inspected. This is not preregistration or a new held-out test.
+
+Use every one of the 120 recorded November20 thresholds (40 seeds x budgets100/500/1000), plus the all-calibration reference. Do not select seeds or thresholds, refit the model/Platt mapping or retune the operating point. Keep the full original test alongside the membership archive's test_without_train_text_overlap subset. Report denominators, false positives and jailbreak misses for each threshold and subset; summarize min/median/max testFPR and jailbreak misses by budget. Include all results even if unchanged or unfavorable.
+
+Check source SHA256 against the archived report, unique IDs, exact test membership and subset inclusion; require binary labels and finite[0,1] Platt scores. Reconstruct the original full-test counts before interpreting the control. Independently reconcile every count with SQLite aggregates and require strict JSON output. Source score predictions are real saved CPU TF-IDF/Platt outputs, not new predictions or synthetic demos.
+
+Limits: archived membership defines exact normalized-text overlap only, not semantic contamination. The same already inspected test data are reused; subset differences are descriptive, not model improvement, causality or independent replication. No population FPR guarantee. DPO/GPU and historical raw generations remain outside scope. AI-assisted engineering/review; no candidate independent-readiness claim. ToxicChat-derived numerical output retains CC BY-NC4.0 attribution, separate from MIT code.

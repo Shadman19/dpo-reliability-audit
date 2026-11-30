@@ -19,3 +19,8 @@ jobs:
           python threshold_selection_sensitivity.py --repo .
           --out /tmp/threshold-subsets-check
           --check results/threshold-subsets-20261120/results.json
+      - name: Reproduce overlap-exclusion control
+        run: >-
+          python threshold_overlap_control.py --repo .
+          --out /tmp/threshold-overlap-control.json
+          --check results/threshold-overlap-control-20261130/results.json

@@ -69,3 +69,5 @@ see that dataset's attribution and citation. Dataset-derived numerical artifacts
 retain those terms, separate from repository MIT code. No raw prompts are added.
 
 Input validation rejects nonnumeric, boolean, nonfinite and out-of-range Platt probabilities across every source row, even without `--check`. A matching archive hash is not a substitute for this numeric contract. Invalid inputs fail before output replacement.
+
+A separately dated [November 30 overlap-exclusion control](../threshold-overlap-control-20261130/README.md) reuses every original threshold, without changing this historical artifact or refitting.
