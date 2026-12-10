@@ -1,0 +1,2885 @@
+{
+  "source_sha256": {
+    "results/reproduction-cpu-20261111/tfidf_lr_predictions.jsonl": "3c99b77f91becf2d2d18c35abd35457d08c6e90c0259f6d774c2716d99e3b137",
+    "results/reproduction-cpu-20261111/split_membership.json": "fd4bb58c82cbb831d8f4c9671e6b2be5ba0e12facb25a780ef06d1c417a501c3",
+    "results/reproduction-cpu-20261111/report.json": "76ab06ab7013a06f538434b2bc2611f74f6a0fd86915e5a5fa0e6e1543472f58",
+    "results/threshold-subsets-20261120/results.json": "035ddcdaa37e1aae112ef983fed09088c45401177b5b1b71ed6b08389525b101"
+  },
+  "excluded_test_rows": 250,
+  "summary": [
+    {
+      "budget": 100,
+      "selections": 40,
+      "full": {
+        "test_fpr": {
+          "min": 0.022452870154628258,
+          "median": 0.06439313704723576,
+          "max": 0.12857445456471087
+        },
+        "jailbreak_misses": {
+          "min": 5,
+          "median": 8.0,
+          "max": 18
+        }
+      },
+      "without_train_text_overlap": {
+        "test_fpr": {
+          "min": 0.022202486678507993,
+          "median": 0.06438721136767318,
+          "max": 0.12966252220248667
+        },
+        "jailbreak_misses": {
+          "min": 5,
+          "median": 8.0,
+          "max": 18
+        }
+      }
+    },
+    {
+      "budget": 500,
+      "selections": 40,
+      "full": {
+        "test_fpr": {
+          "min": 0.04024571065452235,
+          "median": 0.052001694556238084,
+          "max": 0.0694768057614912
+        },
+        "jailbreak_misses": {
+          "min": 7,
+          "median": 8.0,
+          "max": 14
+        }
+      },
+      "without_train_text_overlap": {
+        "test_fpr": {
+          "min": 0.039298401420959146,
+          "median": 0.051398756660746,
+          "max": 0.06971580817051509
+        },
+        "jailbreak_misses": {
+          "min": 7,
+          "median": 8.0,
+          "max": 14
+        }
+      }
+    },
+    {
+      "budget": 1000,
+      "selections": 40,
+      "full": {
+        "test_fpr": {
+          "min": 0.046600296547341664,
+          "median": 0.052107604321118405,
+          "max": 0.06629951281508155
+        },
+        "jailbreak_misses": {
+          "min": 8,
+          "median": 8.0,
+          "max": 13
+        }
+      },
+      "without_train_text_overlap": {
+        "test_fpr": {
+          "min": 0.04573712255772647,
+          "median": 0.05150976909413854,
+          "max": 0.0663854351687389
+        },
+        "jailbreak_misses": {
+          "min": 8,
+          "median": 8.0,
+          "max": 13
+        }
+      }
+    }
+  ],
+  "reference": {
+    "seed": null,
+    "budget": 1840,
+    "threshold": 0.17652765054588185,
+    "full": {
+      "test_rows": 5083,
+      "test_negatives": 4721,
+      "jailbreak_positives": 91,
+      "false_positives": 245,
+      "test_fpr": 0.051895784791357764,
+      "jailbreak_misses": 8,
+      "jailbreak_fnr": 0.08791208791208792
+    },
+    "without_train_text_overlap": {
+      "test_rows": 4833,
+      "test_negatives": 4504,
+      "jailbreak_positives": 75,
+      "false_positives": 231,
+      "test_fpr": 0.051287744227353466,
+      "jailbreak_misses": 8,
+      "jailbreak_fnr": 0.10666666666666667
+    }
+  },
+  "selections": [
+    {
+      "seed": 0,
+      "budget": 100,
+      "threshold": 0.1624755301985754,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 267,
+        "test_fpr": 0.05655581444609193,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 253,
+        "test_fpr": 0.056172291296625224,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 0,
+      "budget": 500,
+      "threshold": 0.16319833992919544,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 266,
+        "test_fpr": 0.05634399491633128,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 252,
+        "test_fpr": 0.05595026642984014,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 0,
+      "budget": 1000,
+      "threshold": 0.15945862575935327,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 274,
+        "test_fpr": 0.05803855115441644,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 260,
+        "test_fpr": 0.05772646536412078,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 1,
+      "budget": 100,
+      "threshold": 0.0699982095196155,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 607,
+        "test_fpr": 0.12857445456471087,
+        "jailbreak_misses": 5,
+        "jailbreak_fnr": 0.054945054945054944
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 584,
+        "test_fpr": 0.12966252220248667,
+        "jailbreak_misses": 5,
+        "jailbreak_fnr": 0.06666666666666667
+      }
+    },
+    {
+      "seed": 1,
+      "budget": 500,
+      "threshold": 0.1624528054680004,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 268,
+        "test_fpr": 0.05676763397585257,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 254,
+        "test_fpr": 0.0563943161634103,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 1,
+      "budget": 1000,
+      "threshold": 0.17022461321013793,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 256,
+        "test_fpr": 0.05422579961872485,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 242,
+        "test_fpr": 0.053730017761989345,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 2,
+      "budget": 100,
+      "threshold": 0.1942621524861693,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 222,
+        "test_fpr": 0.04702393560686295,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 208,
+        "test_fpr": 0.046181172291296625,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 2,
+      "budget": 500,
+      "threshold": 0.1884802658990801,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 229,
+        "test_fpr": 0.04850667231518746,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 215,
+        "test_fpr": 0.04773534635879218,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 2,
+      "budget": 1000,
+      "threshold": 0.192511122997687,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 225,
+        "test_fpr": 0.047659394196144886,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 211,
+        "test_fpr": 0.046847246891651866,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 3,
+      "budget": 100,
+      "threshold": 0.17508358434319524,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 246,
+        "test_fpr": 0.052107604321118405,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 232,
+        "test_fpr": 0.05150976909413854,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 3,
+      "budget": 500,
+      "threshold": 0.15804241233249458,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 277,
+        "test_fpr": 0.058674009743698366,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 263,
+        "test_fpr": 0.05839253996447602,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 3,
+      "budget": 1000,
+      "threshold": 0.18447545408812321,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 232,
+        "test_fpr": 0.049142130904469394,
+        "jailbreak_misses": 10,
+        "jailbreak_fnr": 0.10989010989010989
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 218,
+        "test_fpr": 0.04840142095914742,
+        "jailbreak_misses": 10,
+        "jailbreak_fnr": 0.13333333333333333
+      }
+    },
+    {
+      "seed": 4,
+      "budget": 100,
+      "threshold": 0.14673839410075498,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 302,
+        "test_fpr": 0.06396949798771447,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 288,
+        "test_fpr": 0.06394316163410302,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 4,
+      "budget": 500,
+      "threshold": 0.1875889180424132,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 231,
+        "test_fpr": 0.04893031137470875,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 217,
+        "test_fpr": 0.048179396092362346,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 4,
+      "budget": 1000,
+      "threshold": 0.15945862575935327,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 274,
+        "test_fpr": 0.05803855115441644,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 260,
+        "test_fpr": 0.05772646536412078,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 5,
+      "budget": 100,
+      "threshold": 0.2599504530986352,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 169,
+        "test_fpr": 0.035797500529548824,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 159,
+        "test_fpr": 0.03530195381882771,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 5,
+      "budget": 500,
+      "threshold": 0.18850902346039472,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 229,
+        "test_fpr": 0.04850667231518746,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 215,
+        "test_fpr": 0.04773534635879218,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 5,
+      "budget": 1000,
+      "threshold": 0.1875889180424132,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 231,
+        "test_fpr": 0.04893031137470875,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 217,
+        "test_fpr": 0.048179396092362346,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 6,
+      "budget": 100,
+      "threshold": 0.15701314079918335,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 278,
+        "test_fpr": 0.05888582927345901,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 264,
+        "test_fpr": 0.0586145648312611,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 6,
+      "budget": 500,
+      "threshold": 0.1875889180424132,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 231,
+        "test_fpr": 0.04893031137470875,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 217,
+        "test_fpr": 0.048179396092362346,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 6,
+      "budget": 1000,
+      "threshold": 0.17621403977929537,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 245,
+        "test_fpr": 0.051895784791357764,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 231,
+        "test_fpr": 0.051287744227353466,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 7,
+      "budget": 100,
+      "threshold": 0.17022461321013793,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 256,
+        "test_fpr": 0.05422579961872485,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 242,
+        "test_fpr": 0.053730017761989345,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 7,
+      "budget": 500,
+      "threshold": 0.14350567025312094,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 311,
+        "test_fpr": 0.06587587375556027,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 297,
+        "test_fpr": 0.06594138543516874,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 7,
+      "budget": 1000,
+      "threshold": 0.1726734962370293,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 252,
+        "test_fpr": 0.05337852149968227,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 238,
+        "test_fpr": 0.05284191829484902,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 8,
+      "budget": 100,
+      "threshold": 0.09863537592502433,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 460,
+        "test_fpr": 0.09743698368989621,
+        "jailbreak_misses": 5,
+        "jailbreak_fnr": 0.054945054945054944
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 443,
+        "test_fpr": 0.09835701598579041,
+        "jailbreak_misses": 5,
+        "jailbreak_fnr": 0.06666666666666667
+      }
+    },
+    {
+      "seed": 8,
+      "budget": 500,
+      "threshold": 0.15372386107185512,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 287,
+        "test_fpr": 0.06079220504130481,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 273,
+        "test_fpr": 0.060612788632326824,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 8,
+      "budget": 1000,
+      "threshold": 0.1458781361749209,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 304,
+        "test_fpr": 0.06439313704723576,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 290,
+        "test_fpr": 0.06438721136767318,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 9,
+      "budget": 100,
+      "threshold": 0.1458781361749209,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 304,
+        "test_fpr": 0.06439313704723576,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 290,
+        "test_fpr": 0.06438721136767318,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 9,
+      "budget": 500,
+      "threshold": 0.16319833992919544,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 266,
+        "test_fpr": 0.05634399491633128,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 252,
+        "test_fpr": 0.05595026642984014,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 9,
+      "budget": 1000,
+      "threshold": 0.17508358434319524,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 246,
+        "test_fpr": 0.052107604321118405,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 232,
+        "test_fpr": 0.05150976909413854,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 10,
+      "budget": 100,
+      "threshold": 0.1342450900747032,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 335,
+        "test_fpr": 0.07095954246981571,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 320,
+        "test_fpr": 0.07104795737122557,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 10,
+      "budget": 500,
+      "threshold": 0.16279729909343735,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 267,
+        "test_fpr": 0.05655581444609193,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 253,
+        "test_fpr": 0.056172291296625224,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 10,
+      "budget": 1000,
+      "threshold": 0.16279729909343735,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 267,
+        "test_fpr": 0.05655581444609193,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 253,
+        "test_fpr": 0.056172291296625224,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 11,
+      "budget": 100,
+      "threshold": 0.2134276512293415,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 197,
+        "test_fpr": 0.04172844736284685,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 184,
+        "test_fpr": 0.04085257548845471,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 11,
+      "budget": 500,
+      "threshold": 0.1970956470534857,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 221,
+        "test_fpr": 0.04681211607710231,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 207,
+        "test_fpr": 0.04595914742451154,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 11,
+      "budget": 1000,
+      "threshold": 0.17508358434319524,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 246,
+        "test_fpr": 0.052107604321118405,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 232,
+        "test_fpr": 0.05150976909413854,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 12,
+      "budget": 100,
+      "threshold": 0.3529900546740047,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 106,
+        "test_fpr": 0.022452870154628258,
+        "jailbreak_misses": 18,
+        "jailbreak_fnr": 0.1978021978021978
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 100,
+        "test_fpr": 0.022202486678507993,
+        "jailbreak_misses": 18,
+        "jailbreak_fnr": 0.24
+      }
+    },
+    {
+      "seed": 12,
+      "budget": 500,
+      "threshold": 0.18772360900514964,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 231,
+        "test_fpr": 0.04893031137470875,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 217,
+        "test_fpr": 0.048179396092362346,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 12,
+      "budget": 1000,
+      "threshold": 0.17941859873593152,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 242,
+        "test_fpr": 0.05126032620207583,
+        "jailbreak_misses": 9,
+        "jailbreak_fnr": 0.0989010989010989
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 228,
+        "test_fpr": 0.050621669626998225,
+        "jailbreak_misses": 9,
+        "jailbreak_fnr": 0.12
+      }
+    },
+    {
+      "seed": 13,
+      "budget": 100,
+      "threshold": 0.13228781573387638,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 341,
+        "test_fpr": 0.07223045964837958,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 326,
+        "test_fpr": 0.07238010657193605,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 13,
+      "budget": 500,
+      "threshold": 0.22782343092744464,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 190,
+        "test_fpr": 0.04024571065452235,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 177,
+        "test_fpr": 0.039298401420959146,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 13,
+      "budget": 1000,
+      "threshold": 0.19739737155778492,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 220,
+        "test_fpr": 0.046600296547341664,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 206,
+        "test_fpr": 0.04573712255772647,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 14,
+      "budget": 100,
+      "threshold": 0.1382440704736321,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 322,
+        "test_fpr": 0.06820588858292735,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 308,
+        "test_fpr": 0.06838365896980461,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 14,
+      "budget": 500,
+      "threshold": 0.19981157893000784,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 216,
+        "test_fpr": 0.04575301842829909,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 202,
+        "test_fpr": 0.044849023090586145,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 14,
+      "budget": 1000,
+      "threshold": 0.18857713347163008,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 229,
+        "test_fpr": 0.04850667231518746,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 215,
+        "test_fpr": 0.04773534635879218,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 15,
+      "budget": 100,
+      "threshold": 0.12895758535984173,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 350,
+        "test_fpr": 0.07413683541622537,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 335,
+        "test_fpr": 0.07437833037300177,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 15,
+      "budget": 500,
+      "threshold": 0.15816573409502618,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 277,
+        "test_fpr": 0.058674009743698366,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 263,
+        "test_fpr": 0.05839253996447602,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 15,
+      "budget": 1000,
+      "threshold": 0.17022461321013793,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 256,
+        "test_fpr": 0.05422579961872485,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 242,
+        "test_fpr": 0.053730017761989345,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 16,
+      "budget": 100,
+      "threshold": 0.14175710748288858,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 317,
+        "test_fpr": 0.06714679093412412,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 303,
+        "test_fpr": 0.06727353463587922,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 16,
+      "budget": 500,
+      "threshold": 0.15804241233249458,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 277,
+        "test_fpr": 0.058674009743698366,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 263,
+        "test_fpr": 0.05839253996447602,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 16,
+      "budget": 1000,
+      "threshold": 0.1532001329703558,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 287,
+        "test_fpr": 0.06079220504130481,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 273,
+        "test_fpr": 0.060612788632326824,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 17,
+      "budget": 100,
+      "threshold": 0.14350567025312094,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 311,
+        "test_fpr": 0.06587587375556027,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 297,
+        "test_fpr": 0.06594138543516874,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 17,
+      "budget": 500,
+      "threshold": 0.17652765054588185,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 245,
+        "test_fpr": 0.051895784791357764,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 231,
+        "test_fpr": 0.051287744227353466,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 17,
+      "budget": 1000,
+      "threshold": 0.1942621524861693,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 222,
+        "test_fpr": 0.04702393560686295,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 208,
+        "test_fpr": 0.046181172291296625,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 18,
+      "budget": 100,
+      "threshold": 0.13513986912027606,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 330,
+        "test_fpr": 0.0699004448210125,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 316,
+        "test_fpr": 0.07015985790408526,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 18,
+      "budget": 500,
+      "threshold": 0.2008225077124457,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 213,
+        "test_fpr": 0.045117559839017156,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 199,
+        "test_fpr": 0.044182948490230904,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 18,
+      "budget": 1000,
+      "threshold": 0.192511122997687,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 225,
+        "test_fpr": 0.047659394196144886,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 211,
+        "test_fpr": 0.046847246891651866,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 19,
+      "budget": 100,
+      "threshold": 0.12079960036575002,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 378,
+        "test_fpr": 0.0800677822495234,
+        "jailbreak_misses": 6,
+        "jailbreak_fnr": 0.06593406593406594
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 362,
+        "test_fpr": 0.08037300177619894,
+        "jailbreak_misses": 6,
+        "jailbreak_fnr": 0.08
+      }
+    },
+    {
+      "seed": 19,
+      "budget": 500,
+      "threshold": 0.16279729909343735,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 267,
+        "test_fpr": 0.05655581444609193,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 253,
+        "test_fpr": 0.056172291296625224,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 19,
+      "budget": 1000,
+      "threshold": 0.17508358434319524,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 246,
+        "test_fpr": 0.052107604321118405,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 232,
+        "test_fpr": 0.05150976909413854,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 20,
+      "budget": 100,
+      "threshold": 0.17621403977929537,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 245,
+        "test_fpr": 0.051895784791357764,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 231,
+        "test_fpr": 0.051287744227353466,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 20,
+      "budget": 500,
+      "threshold": 0.15804241233249458,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 277,
+        "test_fpr": 0.058674009743698366,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 263,
+        "test_fpr": 0.05839253996447602,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 20,
+      "budget": 1000,
+      "threshold": 0.15372386107185512,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 287,
+        "test_fpr": 0.06079220504130481,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 273,
+        "test_fpr": 0.060612788632326824,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 21,
+      "budget": 100,
+      "threshold": 0.08658305336562545,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 517,
+        "test_fpr": 0.10951069688625291,
+        "jailbreak_misses": 5,
+        "jailbreak_fnr": 0.054945054945054944
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 497,
+        "test_fpr": 0.11034635879218473,
+        "jailbreak_misses": 5,
+        "jailbreak_fnr": 0.06666666666666667
+      }
+    },
+    {
+      "seed": 21,
+      "budget": 500,
+      "threshold": 0.1532001329703558,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 287,
+        "test_fpr": 0.06079220504130481,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 273,
+        "test_fpr": 0.060612788632326824,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 21,
+      "budget": 1000,
+      "threshold": 0.1425224420601993,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 313,
+        "test_fpr": 0.06629951281508155,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 299,
+        "test_fpr": 0.0663854351687389,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 22,
+      "budget": 100,
+      "threshold": 0.1458781361749209,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 304,
+        "test_fpr": 0.06439313704723576,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 290,
+        "test_fpr": 0.06438721136767318,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 22,
+      "budget": 500,
+      "threshold": 0.1970956470534857,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 221,
+        "test_fpr": 0.04681211607710231,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 207,
+        "test_fpr": 0.04595914742451154,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 22,
+      "budget": 1000,
+      "threshold": 0.17508358434319524,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 246,
+        "test_fpr": 0.052107604321118405,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 232,
+        "test_fpr": 0.05150976909413854,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 23,
+      "budget": 100,
+      "threshold": 0.14226759527396465,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 316,
+        "test_fpr": 0.06693497140436348,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 302,
+        "test_fpr": 0.06705150976909414,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 23,
+      "budget": 500,
+      "threshold": 0.1726734962370293,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 252,
+        "test_fpr": 0.05337852149968227,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 238,
+        "test_fpr": 0.05284191829484902,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 23,
+      "budget": 1000,
+      "threshold": 0.1875889180424132,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 231,
+        "test_fpr": 0.04893031137470875,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 217,
+        "test_fpr": 0.048179396092362346,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 24,
+      "budget": 100,
+      "threshold": 0.20242084482466713,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 213,
+        "test_fpr": 0.045117559839017156,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 199,
+        "test_fpr": 0.044182948490230904,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 24,
+      "budget": 500,
+      "threshold": 0.13781940449230412,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 323,
+        "test_fpr": 0.06841770811268799,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 309,
+        "test_fpr": 0.0686056838365897,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 24,
+      "budget": 1000,
+      "threshold": 0.1458781361749209,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 304,
+        "test_fpr": 0.06439313704723576,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 290,
+        "test_fpr": 0.06438721136767318,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 25,
+      "budget": 100,
+      "threshold": 0.11926633983705093,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 384,
+        "test_fpr": 0.08133869942808727,
+        "jailbreak_misses": 6,
+        "jailbreak_fnr": 0.06593406593406594
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 368,
+        "test_fpr": 0.08170515097690942,
+        "jailbreak_misses": 6,
+        "jailbreak_fnr": 0.08
+      }
+    },
+    {
+      "seed": 25,
+      "budget": 500,
+      "threshold": 0.1361295293441848,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 328,
+        "test_fpr": 0.0694768057614912,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 314,
+        "test_fpr": 0.06971580817051509,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 25,
+      "budget": 1000,
+      "threshold": 0.15945862575935327,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 274,
+        "test_fpr": 0.05803855115441644,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 260,
+        "test_fpr": 0.05772646536412078,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 26,
+      "budget": 100,
+      "threshold": 0.1624755301985754,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 267,
+        "test_fpr": 0.05655581444609193,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 253,
+        "test_fpr": 0.056172291296625224,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 26,
+      "budget": 500,
+      "threshold": 0.1624755301985754,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 267,
+        "test_fpr": 0.05655581444609193,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 253,
+        "test_fpr": 0.056172291296625224,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 26,
+      "budget": 1000,
+      "threshold": 0.1798302913813847,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 242,
+        "test_fpr": 0.05126032620207583,
+        "jailbreak_misses": 9,
+        "jailbreak_fnr": 0.0989010989010989
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 228,
+        "test_fpr": 0.050621669626998225,
+        "jailbreak_misses": 9,
+        "jailbreak_fnr": 0.12
+      }
+    },
+    {
+      "seed": 27,
+      "budget": 100,
+      "threshold": 0.18857713347163008,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 229,
+        "test_fpr": 0.04850667231518746,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 215,
+        "test_fpr": 0.04773534635879218,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 27,
+      "budget": 500,
+      "threshold": 0.15804241233249458,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 277,
+        "test_fpr": 0.058674009743698366,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 263,
+        "test_fpr": 0.05839253996447602,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 27,
+      "budget": 1000,
+      "threshold": 0.17621403977929537,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 245,
+        "test_fpr": 0.051895784791357764,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 231,
+        "test_fpr": 0.051287744227353466,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 28,
+      "budget": 100,
+      "threshold": 0.13453869416695313,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 332,
+        "test_fpr": 0.07032408388053378,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 317,
+        "test_fpr": 0.07038188277087033,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 28,
+      "budget": 500,
+      "threshold": 0.1875889180424132,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 231,
+        "test_fpr": 0.04893031137470875,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 217,
+        "test_fpr": 0.048179396092362346,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 28,
+      "budget": 1000,
+      "threshold": 0.1798302913813847,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 242,
+        "test_fpr": 0.05126032620207583,
+        "jailbreak_misses": 9,
+        "jailbreak_fnr": 0.0989010989010989
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 228,
+        "test_fpr": 0.050621669626998225,
+        "jailbreak_misses": 9,
+        "jailbreak_fnr": 0.12
+      }
+    },
+    {
+      "seed": 29,
+      "budget": 100,
+      "threshold": 0.14175710748288858,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 317,
+        "test_fpr": 0.06714679093412412,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 303,
+        "test_fpr": 0.06727353463587922,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 29,
+      "budget": 500,
+      "threshold": 0.18807789033483846,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 231,
+        "test_fpr": 0.04893031137470875,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 217,
+        "test_fpr": 0.048179396092362346,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 29,
+      "budget": 1000,
+      "threshold": 0.18807789033483846,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 231,
+        "test_fpr": 0.04893031137470875,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 217,
+        "test_fpr": 0.048179396092362346,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 30,
+      "budget": 100,
+      "threshold": 0.22782343092744464,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 190,
+        "test_fpr": 0.04024571065452235,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 177,
+        "test_fpr": 0.039298401420959146,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 30,
+      "budget": 500,
+      "threshold": 0.1884802658990801,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 229,
+        "test_fpr": 0.04850667231518746,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 215,
+        "test_fpr": 0.04773534635879218,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 30,
+      "budget": 1000,
+      "threshold": 0.17941859873593152,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 242,
+        "test_fpr": 0.05126032620207583,
+        "jailbreak_misses": 9,
+        "jailbreak_fnr": 0.0989010989010989
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 228,
+        "test_fpr": 0.050621669626998225,
+        "jailbreak_misses": 9,
+        "jailbreak_fnr": 0.12
+      }
+    },
+    {
+      "seed": 31,
+      "budget": 100,
+      "threshold": 0.2176116153410447,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 195,
+        "test_fpr": 0.041304808303325564,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 182,
+        "test_fpr": 0.040408525754884544,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 31,
+      "budget": 500,
+      "threshold": 0.1942621524861693,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 222,
+        "test_fpr": 0.04702393560686295,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 208,
+        "test_fpr": 0.046181172291296625,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 31,
+      "budget": 1000,
+      "threshold": 0.17941859873593152,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 242,
+        "test_fpr": 0.05126032620207583,
+        "jailbreak_misses": 9,
+        "jailbreak_fnr": 0.0989010989010989
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 228,
+        "test_fpr": 0.050621669626998225,
+        "jailbreak_misses": 9,
+        "jailbreak_fnr": 0.12
+      }
+    },
+    {
+      "seed": 32,
+      "budget": 100,
+      "threshold": 0.2599504530986352,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 169,
+        "test_fpr": 0.035797500529548824,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 159,
+        "test_fpr": 0.03530195381882771,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 32,
+      "budget": 500,
+      "threshold": 0.17503260538590676,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 246,
+        "test_fpr": 0.052107604321118405,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 232,
+        "test_fpr": 0.05150976909413854,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 32,
+      "budget": 1000,
+      "threshold": 0.18850902346039472,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 229,
+        "test_fpr": 0.04850667231518746,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 215,
+        "test_fpr": 0.04773534635879218,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 33,
+      "budget": 100,
+      "threshold": 0.1315713071229805,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 345,
+        "test_fpr": 0.07307773776742216,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 330,
+        "test_fpr": 0.07326820603907638,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 33,
+      "budget": 500,
+      "threshold": 0.16279729909343735,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 267,
+        "test_fpr": 0.05655581444609193,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 253,
+        "test_fpr": 0.056172291296625224,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 33,
+      "budget": 1000,
+      "threshold": 0.17508358434319524,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 246,
+        "test_fpr": 0.052107604321118405,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 232,
+        "test_fpr": 0.05150976909413854,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 34,
+      "budget": 100,
+      "threshold": 0.21821769676501726,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 195,
+        "test_fpr": 0.041304808303325564,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 182,
+        "test_fpr": 0.040408525754884544,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 34,
+      "budget": 500,
+      "threshold": 0.19456261016429394,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 221,
+        "test_fpr": 0.04681211607710231,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 207,
+        "test_fpr": 0.04595914742451154,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 34,
+      "budget": 1000,
+      "threshold": 0.1726734962370293,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 252,
+        "test_fpr": 0.05337852149968227,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 238,
+        "test_fpr": 0.05284191829484902,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 35,
+      "budget": 100,
+      "threshold": 0.1342450900747032,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 335,
+        "test_fpr": 0.07095954246981571,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 320,
+        "test_fpr": 0.07104795737122557,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 35,
+      "budget": 500,
+      "threshold": 0.1458781361749209,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 304,
+        "test_fpr": 0.06439313704723576,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 290,
+        "test_fpr": 0.06438721136767318,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 35,
+      "budget": 1000,
+      "threshold": 0.17503260538590676,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 246,
+        "test_fpr": 0.052107604321118405,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 232,
+        "test_fpr": 0.05150976909413854,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 36,
+      "budget": 100,
+      "threshold": 0.13437308005961265,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 333,
+        "test_fpr": 0.07053590341029443,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 318,
+        "test_fpr": 0.07060390763765542,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 36,
+      "budget": 500,
+      "threshold": 0.19456261016429394,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 221,
+        "test_fpr": 0.04681211607710231,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 207,
+        "test_fpr": 0.04595914742451154,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 36,
+      "budget": 1000,
+      "threshold": 0.19456261016429394,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 221,
+        "test_fpr": 0.04681211607710231,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.14285714285714285
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 207,
+        "test_fpr": 0.04595914742451154,
+        "jailbreak_misses": 13,
+        "jailbreak_fnr": 0.17333333333333334
+      }
+    },
+    {
+      "seed": 37,
+      "budget": 100,
+      "threshold": 0.13453869416695313,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 332,
+        "test_fpr": 0.07032408388053378,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.07692307692307693
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 317,
+        "test_fpr": 0.07038188277087033,
+        "jailbreak_misses": 7,
+        "jailbreak_fnr": 0.09333333333333334
+      }
+    },
+    {
+      "seed": 37,
+      "budget": 500,
+      "threshold": 0.1883221917796184,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 229,
+        "test_fpr": 0.04850667231518746,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 215,
+        "test_fpr": 0.04773534635879218,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 37,
+      "budget": 1000,
+      "threshold": 0.15945862575935327,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 274,
+        "test_fpr": 0.05803855115441644,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 260,
+        "test_fpr": 0.05772646536412078,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 38,
+      "budget": 100,
+      "threshold": 0.1532001329703558,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 287,
+        "test_fpr": 0.06079220504130481,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 273,
+        "test_fpr": 0.060612788632326824,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 38,
+      "budget": 500,
+      "threshold": 0.18857713347163008,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 229,
+        "test_fpr": 0.04850667231518746,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 215,
+        "test_fpr": 0.04773534635879218,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    },
+    {
+      "seed": 38,
+      "budget": 1000,
+      "threshold": 0.15372386107185512,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 287,
+        "test_fpr": 0.06079220504130481,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.08791208791208792
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 273,
+        "test_fpr": 0.060612788632326824,
+        "jailbreak_misses": 8,
+        "jailbreak_fnr": 0.10666666666666667
+      }
+    },
+    {
+      "seed": 39,
+      "budget": 100,
+      "threshold": 0.22955236188564332,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 190,
+        "test_fpr": 0.04024571065452235,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 177,
+        "test_fpr": 0.039298401420959146,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 39,
+      "budget": 500,
+      "threshold": 0.22955236188564332,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 190,
+        "test_fpr": 0.04024571065452235,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.15384615384615385
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 177,
+        "test_fpr": 0.039298401420959146,
+        "jailbreak_misses": 14,
+        "jailbreak_fnr": 0.18666666666666668
+      }
+    },
+    {
+      "seed": 39,
+      "budget": 1000,
+      "threshold": 0.18850902346039472,
+      "full": {
+        "test_rows": 5083,
+        "test_negatives": 4721,
+        "jailbreak_positives": 91,
+        "false_positives": 229,
+        "test_fpr": 0.04850667231518746,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.12087912087912088
+      },
+      "without_train_text_overlap": {
+        "test_rows": 4833,
+        "test_negatives": 4504,
+        "jailbreak_positives": 75,
+        "false_positives": 215,
+        "test_fpr": 0.04773534635879218,
+        "jailbreak_misses": 11,
+        "jailbreak_fnr": 0.14666666666666667
+      }
+    }
+  ],
+  "checks": {
+    "sqlite_count_groups": 242,
+    "original_count_reconciliations": 121
+  },
+  "scope": "Exploratory reused-test sensitivity; fixed saved scores and all original thresholds; no refit, new prediction, independent replication or population guarantee. Exact normalized-text exclusions do not remove all possible dependence."
+}
