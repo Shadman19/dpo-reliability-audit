@@ -22,8 +22,21 @@ python threshold_overlap_control.py --repo . --out /tmp/control.json --check res
 
 The reproducer verifies score/membership hashes and membership inclusion, reconstructs the original full-test counts at all 121 thresholds, and reconciles 242 subset/threshold count groups against an independent in-memory SQLite aggregate. `--check` compares every recorded field before writing. CI runs the command. Runtime checks operate under normal and optimized Python.
 
+### Result publication
+
+After validation and strict JSON encoding, the reproducer writes and closes a
+temporary file in the destination directory, then uses `os.replace` to publish
+the complete result. A partial-write or replacement error leaves the previous
+output (or its absence) intact and emits no success summary. Temporary files
+are removed on these error paths. New result files use the temporary file's
+owner-only permissions rather than preserving a previous destination's mode.
+
+This is atomic visibility for this one file on the same filesystem, not an
+`fsync`-backed power-loss durability guarantee or a transaction across artifacts.
+It does not change the separate threshold-subset writer or DPO output writers.
+
 ## Limits and attribution
 
-This is a control on the same previously inspected test data. Subsets are dependent, the Platt map still uses the full original calibration partition, and exact normalized-text matching does not adjudicate semantic overlap. No confidence interval, independent replication, causal contamination effect, model gain, production result or DPO/GPU reproduction is claimed. One output write remains non-atomic under I/O errors. Hash agreement is consistency, not external authenticity. The historical November 20 results are unchanged.
+This is a control on the same previously inspected test data. Subsets are dependent, the Platt map still uses the full original calibration partition, and exact normalized-text matching does not adjudicate semantic overlap. No confidence interval, independent replication, causal contamination effect, model gain, production result or DPO/GPU reproduction is claimed. Hash agreement is consistency, not external authenticity. The historical November 20 results are unchanged.
 
 AI-assisted implementation and review; no independent human review or candidate readiness score. ToxicChat-derived numerical data retain CC BY-NC 4.0 attribution to lmsys/toxic-chat, distinct from MIT repository code. No raw prompts or private career/assessment material added.

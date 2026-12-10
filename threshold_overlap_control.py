@@ -3,9 +3,11 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import sqlite3
 import statistics
+import tempfile
 
 
 def require(ok, message):
@@ -27,6 +29,21 @@ def read(path):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def publish_result(out, encoded):
+    """Replace one result only after its complete text has been written and closed."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8',
+                                         dir=out.parent, prefix=f'.{out.name}.',
+                                         suffix='.tmp', delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(encoded)
+        os.replace(temporary, out)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def run(repo, out, check=None):
@@ -92,7 +109,7 @@ def run(repo, out, check=None):
     encoded = json.dumps(output, indent=2, allow_nan=False) + '\n'
     if check is not None:
         require(json.dumps(read(check), sort_keys=True, allow_nan=False) == json.dumps(output, sort_keys=True, allow_nan=False), 'Recorded overlap control differs')
-    out.write_text(encoded)
+    publish_result(out, encoded)
     print(json.dumps({'summary': summaries, 'reference': result[-1], 'excluded_test_rows': output['excluded_test_rows'], 'checks': output['checks']}, indent=2, allow_nan=False))
 
 
